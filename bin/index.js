@@ -1,37 +1,47 @@
 #!/usr/bin/env node
-import { HEADER_TYPES, FOOTER_TYPES, createSingleStudio } from '../src/index.js';
+import { createSingleStudio } from '../src/index.js';
 
 const args = process.argv.slice(2);
 
-if (args.includes('--help') || args.includes('-h')) {
+function showHelp() {
     console.log(`
-Monaco JSON Studio · Single (v5)
+Monaco JSON Studio Single v6
 
-Usage:
-  npx monaco-json-studio-single [header] [footer] [--url <endpoint>]
+Create a one-pane studio from an optional initial JSON URL:
 
-Options:
-  header : ${HEADER_TYPES.join(' | ')} (default: file-picker)
-  footer : ${FOOTER_TYPES.join(' | ')} (default: cursor)
-  --url  : Optional JSON endpoint or path to load initially
+  npx monaco-json-studio-single [fetch-url] [folder-name]
+
+Defaults:
+  fetch URL : empty
+  folder    : ./monaco-json-studio-single
+
+If the output folder already exists, generation stops. Choose another folder or remove the existing one.
 
 Examples:
   npx monaco-json-studio-single
-  npx monaco-json-studio-single file-picker cursor
-  npx monaco-json-studio-single file-picker cursor --url https://keshavsoft.github.io/declarative-definitions/json/v2/definitions.json
+  npx monaco-json-studio-single https://example.com/data.json
+  npx monaco-json-studio-single https://example.com/data.json ./my-json-studio
 `);
+}
+
+if (args.includes('--help') || args.includes('-h')) {
+    showHelp();
     process.exit(0);
 }
 
-const urlIndex = args.indexOf('--url');
-const url = urlIndex !== -1 ? (args[urlIndex + 1] ?? '') : '';
-const positional = args.filter((arg, i) => arg !== '--url' && (urlIndex === -1 || i !== urlIndex + 1));
-const [header = 'file-picker', footer = 'cursor'] = positional;
+if (args.length > 2) {
+    console.error('Provide only a fetch URL and an output folder name.');
+    showHelp();
+    process.exit(1);
+}
+
+const fetchUrl = args[0] ?? '';
+const folderName = args[1];
 
 try {
-    const targetDir = createSingleStudio({ header, footer, url });
-    console.log(`Generated Single Studio v5 (${header} / ${footer}${url ? ` / url=${url}` : ''}).`);
-    console.log(`Open: ${targetDir}/index.html`);
+    const folderPath = createSingleStudio(fetchUrl, folderName);
+    console.log(`Single Studio was generated${fetchUrl ? ` from ${fetchUrl}` : ''}.`);
+    console.log(`Open: ${folderPath}/index.html`);
 } catch (error) {
     console.error(`Could not generate Single Studio: ${error.message}`);
     process.exit(1);

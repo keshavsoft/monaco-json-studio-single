@@ -10,7 +10,7 @@
   <header class="site-header">
     <a class="brand" href="./index.html">
       <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v5)</span>
+      <span class="badge">Studio · Single (v6)</span>
     </a>
     <nav class="nav">
       <a href="./index.html">Overview</a>
@@ -33,12 +33,11 @@
       <pre><code>npm install monaco-json-studio-single</code></pre>
       <pre><code>import { createSingleStudio } from 'monaco-json-studio-single';
 
-createSingleStudio({
-  header: 'file-picker',
-  footer: 'cursor',
-  url: 'https://keshavsoft.github.io/declarative-spec/json/v3/spec.json'
-});</code></pre>
-      <p>Exports createSingleStudio({ header, footer, url, outputDir }) as both named and default export, plus HEADER_TYPES and FOOTER_TYPES.</p>
+const folderPath = createSingleStudio(
+  'https://example.com/data.json',
+  './my-json-studio'
+);</code></pre>
+      <p>The single public function takes fetchUrl first and folderName second. The URL defaults to empty; the folder defaults to ./monaco-json-studio-single.</p>
     </section>
   </main>
 

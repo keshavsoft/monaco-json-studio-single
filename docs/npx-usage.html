@@ -10,7 +10,7 @@
   <header class="site-header">
     <a class="brand" href="./index.html">
       <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v5)</span>
+      <span class="badge">Studio · Single (v6)</span>
     </a>
     <nav class="nav">
       <a href="./index.html">Overview</a>
@@ -31,9 +31,9 @@
     <section>
       <h2>Commands</h2>
       <pre><code>npx monaco-json-studio-single
-npx monaco-json-studio-single file-picker cursor
-npx monaco-json-studio-single file-picker cursor --url https://keshavsoft.github.io/declarative-spec/json/v3/spec.json</code></pre>
-      <p>Generates ./monaco-single-&lt;header&gt;-&lt;footer&gt; (appending -1, -2, ... if it exists). Passing --url sets the initial JSON endpoint; ?url=... overrides it in the browser.</p>
+npx monaco-json-studio-single https://example.com/data.json
+npx monaco-json-studio-single https://example.com/data.json ./my-json-studio</code></pre>
+      <p>The optional first input is the initial JSON URL; the second input is the output folder. The default folder is ./monaco-json-studio-single. If it already exists, generation stops before writing.</p>
     </section>
   </main>
 
