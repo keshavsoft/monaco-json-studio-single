@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>monaco-json-studio-single — Story</title>
+  <link rel="stylesheet" href="./docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html">
+      <span>monaco-json-studio-single</span>
+      <span class="badge">Studio · Single (v6)</span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">Overview</a>
+      <a class="active" href="./story.html">Story</a>
+      <a href="./npx-usage.html">npx Usage</a>
+      <a href="./npm-usage.html">npm Usage</a>
+      <a href="./dependencies.html">Dependencies</a>
+      <a href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs ↗</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <div class="hero">
+      <h1>Why monaco-json-studio-single Exists</h1>
+      <p>One Monaco editor from a fetch URL and output folder, with source badges, Render, and preview synchronization.</p>
+    </div>
+    <section>
+      <h2>Design Story</h2>
+      <p>In a 1-pane editor, stacking a separate pane header below the studio bar wastes vertical space—and just showing JSON without rendering DOM leaves half the workflow unfinished.</p>
+      <p>V6 keeps the single-pane editor, source badges (LOCAL DATA, SAME SERVER, REMOTE URL, LOCAL FILE, LOAD FAILED), and Render button. Render broadcasts JSON through BroadcastChannel and localStorage to monaco-json-studio-preview.</p>
+      <p>Its entry point takes only a fetch URL and output folder. The reusable folder creation and file copying steps come from monaco-json-studio-base; Single keeps its own editor and preview experience.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    KeshavSoft · <a style="color:var(--accent-cyan)" href="https://www.npmjs.com/package/monaco-json-studio-single">npm</a> · <a style="color:var(--accent-cyan)" href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub</a> · <a style="color:var(--accent-cyan)" href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs</a>
+  </footer>
+</body>
+</html>

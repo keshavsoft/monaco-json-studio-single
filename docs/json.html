@@ -10,46 +10,40 @@
   <header class="site-header">
     <a class="brand" href="./index.html">
       <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v7)</span>
+      <span class="badge">Studio · Single (v8)</span>
     </a>
     <nav class="nav">
       <a href="./index.html">Overview</a>
-      <a href="./v7/">v7</a>
+      <a href="./v8/">v7</a>
     </nav>
   </header>
 
   <main class="container">
     <div class="hero">
-      <h1>Command 1: <code>json</code> (Default 1-Pane Editor)</h1>
-      <p>Generates a clean single-pane Monaco JSON loader without an output stage or Render button. This is the default <code>outputType</code> when the 3rd argument is omitted.</p>
+      <h1>Output type: <code>json</code> (Default 1-Pane Editor)</h1>
+      <p>Generates a clean single-pane Monaco JSON loader without an output stage or Render button. This is the default output type when <code>--type</code> is omitted.</p>
       <div class="pill-links">
         <a class="btn primary" href="./json.html">json</a>
         <a class="btn" href="./split-render.html">split-render</a>
         <a class="btn" href="./new-window.html">new-window</a>
-        <a class="btn" href="./v7/json/">Open Example ↗</a>
+        <a class="btn" href="./v8/json/">Open Example ↗</a>
       </div>
     </div>
 
     <section>
-      <h2>Run with Example Script</h2>
-      <pre><code>node .\examples\create-single-studio.mjs "" .\examples\v7\json json</code></pre>
-      <p>Run from <code>monaco-json-studio-single/</code>. Passes empty initial URL (loads local <code>./data/pane1.json</code>), writes to <code>./examples/v7/json</code>, and sets <code>outputType</code> to <code>json</code>.</p>
-    </section>
+      <h2>Generate with V8 CLI</h2>
+      <pre><code>npx monaco-json-studio-single --out ./examples/v8/json
 
-    <section>
-      <h2>Run with CLI (<code>bin</code> / <code>npx</code>)</h2>
-      <pre><code>node .\bin\index.js "" .\examples\v7\json json
-
-# With npx (or with an initial JSON URL)
-npx monaco-json-studio-single "" ./my-json-studio json
-npx monaco-json-studio-single https://example.com/data.json ./my-json-studio json</code></pre>
+# Optional initial JSON URL
+npx monaco-json-studio-single --out ./my-json --url https://example.com/data.json</code></pre>
+      <p>V8 uses named options. The output directory is supplied with <code>--out</code>; the initial URL is supplied with <code>--url</code>; and the selected presentation is supplied with <code>--type</code>. For <code>json</code>, <code>--type</code> can be omitted.</p>
     </section>
 
     <section>
       <h2>Programmatic (<code>npm</code>) Equivalent</h2>
       <pre><code>import { createSingleStudio } from 'monaco-json-studio-single';
 
-createSingleStudio('', './examples/v7/json', 'json');</code></pre>
+createSingleStudio('', './examples/v8/json', 'json');</code></pre>
     </section>
 
     <section>

@@ -10,7 +10,7 @@
   <header class="site-header">
     <a class="brand" href="./index.html">
       <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v6)</span>
+      <span class="badge">Studio · Single (v8)</span>
     </a>
     <nav class="nav">
       <a href="./index.html">Overview</a>
@@ -23,19 +23,39 @@
   </header>
 
   <main class="container">
-    
     <div class="hero">
-      <h1>Why monaco-json-studio-single Exists</h1>
-      <p>One Monaco editor from a fetch URL and output folder, with source badges, Render, and preview synchronization.</p>
+      <h1>A Clearer Way to Launch a JSON Studio</h1>
+      <p>V8 replaces positional CLI arguments with three named options that communicate intent directly.</p>
     </div>
     <section>
-      <h2>Design Story</h2>
-      <p>In a 1-pane editor, stacking a separate pane header below the studio bar wastes vertical space—and just showing JSON without rendering DOM leaves half the workflow unfinished.</p>
-      <p>V6 keeps the single-pane editor, source badges (LOCAL DATA, SAME SERVER, REMOTE URL, LOCAL FILE, LOAD FAILED), and Render button. Render broadcasts JSON through BroadcastChannel and localStorage to monaco-json-studio-preview.</p>
-      <p>Its entry point takes only a fetch URL and output folder. The reusable folder creation and file copying steps come from monaco-json-studio-base; Single keeps its own editor and preview experience.</p>
+      <h2>Why the CLI changed</h2>
+      <p>The earlier command accepted positional values for the initial JSON URL, output directory, and output type. That made the meaning of a value depend on its position. When the URL was omitted, callers had to pass an empty string (<code>""</code>) to reach the next argument. A URL could also be mistaken for a directory if the arguments were ordered incorrectly.</p>
+      <p>V8 removes that ambiguity. Each value is attached to a named option, so the command explains itself and options can be supplied in any order.</p>
+    </section>
+    <section>
+      <h2>The three-option contract</h2>
+      <div class="grid">
+        <article class="card"><h3><code>--out</code></h3><p>Required. Names the directory in which the studio will be generated.</p></article>
+        <article class="card"><h3><code>--type</code></h3><p>Optional. Selects <code>json</code>, <code>split-render</code>, or <code>new-window</code>. Defaults to <code>json</code>.</p></article>
+        <article class="card"><h3><code>--url</code></h3><p>Optional. Supplies the initial JSON source using an absolute HTTP or HTTPS URL.</p></article>
+      </div>
+      <pre><code>npx monaco-json-studio-single --out ./my-studio --type new-window --url https://example.com/data.json</code></pre>
+    </section>
+    <section>
+      <h2>Help is the entry point</h2>
+      <p>Running the command without arguments prints the help guide. Users can also request it explicitly with <code>--help</code> or <code>-h</code>. The guide documents every supported option, every valid output type, the defaults, the rules, and working examples.</p>
+    </section>
+    <section>
+      <h2>Guard before generation</h2>
+      <p>The CLI validates the complete option set before creating the studio. Missing output paths, unknown or duplicate options, missing values, unsupported output types, and invalid or non-HTTP(S) URLs are rejected with a readable error. Existing output destinations are not overwritten.</p>
+      <p>The initial URL is loaded by the generated studio in the browser. The remote host must allow that request through CORS; CLI URL validation cannot guarantee remote-server access.</p>
+    </section>
+    <section>
+      <h2>What stays the same</h2>
+      <p>V8 changes the command-line experience, not the three studio presentations. The <code>json</code>, <code>split-render</code>, and <code>new-window</code> outputs remain available. The programmatic JavaScript API also retains its existing signature: <code>createSingleStudio(fetchUrl, folderName, outputType)</code>.</p>
+      <p><a href="./npx-usage.html">Read the complete CLI guide →</a></p>
     </section>
   </main>
-
   <footer class="site-footer">
     KeshavSoft · <a style="color:var(--accent-cyan)" href="https://www.npmjs.com/package/monaco-json-studio-single">npm</a> · <a style="color:var(--accent-cyan)" href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub</a> · <a style="color:var(--accent-cyan)" href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs</a>
   </footer>

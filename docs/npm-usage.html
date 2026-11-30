@@ -10,7 +10,7 @@
   <header class="site-header">
     <a class="brand" href="./index.html">
       <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v7)</span>
+      <span class="badge">Studio · Single (v8)</span>
     </a>
     <nav class="nav">
       <a href="./index.html">Overview</a>
@@ -26,7 +26,7 @@
     
     <div class="hero">
       <h1>Programmatic (<code>npm</code>) Usage</h1>
-      <p>Install and import <code>monaco-json-studio-single</code> inside Node.js ESM projects.</p>
+      <p>Use the programmatic JavaScript API from a Node.js ESM project. The named CLI options do not change this API signature.</p>
     </div>
     <section>
       <h2>Install &amp; Import</h2>
@@ -38,7 +38,13 @@ const folderPath = createSingleStudio(
   './my-json-studio',
   'split-render'
 );</code></pre>
-      <p><code>createSingleStudio</code> takes <code>fetchUrl</code> (default <code>''</code>), <code>folderName</code> (default <code>'./monaco-json-studio-single'</code>), and <code>outputType</code> (<code>'json'</code>, <code>'split-render'</code>, or <code>'new-window'</code>; default <code>'json'</code>).</p>
+      <p>The JavaScript API retains its positional signature: <code>createSingleStudio(fetchUrl, folderName, outputType)</code>. The arguments are the initial URL, output directory, and output type, respectively. Defaults are an empty URL, the package's default output directory, and <code>json</code>. The CLI is a separate interface and uses <code>--out</code>, <code>--type</code>, and <code>--url</code>.</p>
+      <h2>CLI vs. JavaScript API</h2>
+      <pre><code># CLI: named options
+npx monaco-json-studio-single --out ./my-studio --type split-render --url https://example.com/data.json
+
+// JavaScript API: positional function arguments
+createSingleStudio('https://example.com/data.json', './my-studio', 'split-render');</code></pre>
       <div class="pill-links">
         <a class="btn" href="./json.html">json Guide</a>
         <a class="btn" href="./split-render.html">split-render Guide</a>

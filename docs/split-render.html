@@ -10,11 +10,11 @@
   <header class="site-header">
     <a class="brand" href="./index.html">
       <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v7)</span>
+      <span class="badge">Studio · Single (v8)</span>
     </a>
     <nav class="nav">
       <a href="./index.html">Overview</a>
-      <a href="./v7/">v7</a>
+      <a href="./v8/">v7</a>
     </nav>
   </header>
 
@@ -26,30 +26,24 @@
         <a class="btn" href="./json.html">json</a>
         <a class="btn primary" href="./split-render.html">split-render</a>
         <a class="btn" href="./new-window.html">new-window</a>
-        <a class="btn" href="./v7/split-render/">Open Example ↗</a>
+        <a class="btn" href="./v8/split-render/">Open Example ↗</a>
       </div>
     </div>
 
     <section>
-      <h2>Run with Example Script</h2>
-      <pre><code>node .\examples\create-single-studio.mjs "" .\examples\v7\split-render split-render</code></pre>
-      <p>Run from <code>monaco-json-studio-single/</code>. Uses <code>""</code> for the default local JSON file, writes into <code>./examples/v7/split-render</code>, and enables the <code>split-render</code> layout.</p>
-    </section>
+      <h2>Generate with V8 CLI</h2>
+      <pre><code>npx monaco-json-studio-single --out ./examples/v8/split-render --type split-render
 
-    <section>
-      <h2>Run with CLI (<code>bin</code> / <code>npx</code>)</h2>
-      <pre><code>node .\bin\index.js "" .\examples\v7\split-render split-render
-
-# With npx (or with an initial JSON URL)
-npx monaco-json-studio-single "" ./my-split-studio split-render
-npx monaco-json-studio-single https://example.com/data.json ./my-split-studio split-render</code></pre>
+# Optional initial JSON URL
+npx monaco-json-studio-single --out ./my-split-render --type split-render --url https://example.com/data.json</code></pre>
+      <p>V8 uses named options. The output directory is supplied with <code>--out</code>; the initial URL is supplied with <code>--url</code>; and the selected presentation is supplied with <code>--type</code>. For <code>json</code>, <code>--type</code> can be omitted.</p>
     </section>
 
     <section>
       <h2>Programmatic (<code>npm</code>) Equivalent</h2>
       <pre><code>import { createSingleStudio } from 'monaco-json-studio-single';
 
-createSingleStudio('', './examples/v7/split-render', 'split-render');</code></pre>
+createSingleStudio('', './examples/v8/split-render', 'split-render');</code></pre>
     </section>
 
     <section>
