@@ -1,4 +1,4 @@
-import { createSingleStudio } from 'monaco-json-studio-single';
+import { createSingleStudio } from '../src/index.js';
 
 const [inFetchUrl = '', inFolderName = './monaco-json-studio-single-example'] =
     process.argv.slice(2);

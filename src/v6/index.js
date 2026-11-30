@@ -11,10 +11,12 @@ import {
     writeOutputFile,
     copyOutputFile,
     copyOutputTree
-} from 'monaco-json-studio-base/v1';
+} from './outputFiles/index.js';
+
+const assertsDir = "v5";
 
 const moduleDir = path.dirname(fileURLToPath(import.meta.url));
-const assetsDir = path.resolve(moduleDir, '..', '..', 'assets', 'v5');
+const assetsDir = path.resolve(moduleDir, '..', '..', 'assets', assertsDir);
 const documentTemplate = Handlebars.compile(fs.readFileSync(path.join(assetsDir, 'templates', 'document.hbs'), 'utf8'));
 
 function validateFetchUrl(inFetchUrl) {
