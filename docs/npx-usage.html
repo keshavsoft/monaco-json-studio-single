@@ -10,7 +10,7 @@
   <header class="site-header">
     <a class="brand" href="./index.html">
       <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v6)</span>
+      <span class="badge">Studio · Single (v7)</span>
     </a>
     <nav class="nav">
       <a href="./index.html">Overview</a>
@@ -32,8 +32,20 @@
       <h2>Commands</h2>
       <pre><code>npx monaco-json-studio-single
 npx monaco-json-studio-single https://example.com/data.json
-npx monaco-json-studio-single https://example.com/data.json ./my-json-studio</code></pre>
-      <p>The optional first input is the initial JSON URL; the second input is the output folder. The default folder is ./monaco-json-studio-single. If it already exists, generation stops before writing.</p>
+npx monaco-json-studio-single https://example.com/data.json ./my-json-studio
+npx monaco-json-studio-single "" ./examples/v7/json json
+npx monaco-json-studio-single "" ./examples/v7/split-render split-render
+npx monaco-json-studio-single "" ./examples/v7/new-window new-window</code></pre>
+      <p>The optional 1st input is the initial JSON URL, the 2nd is the output folder (default <code>./monaco-json-studio-single</code>), and the 3rd is the output type (<code>json</code>, <code>split-render</code>, or <code>new-window</code>; default <code>json</code>). If the target folder already exists, generation stops before writing.</p>
+    </section>
+
+    <section>
+      <h2>Dedicated Command Pages</h2>
+      <div class="grid">
+        <article class="card"><h3><code>json</code></h3><p>1-pane Monaco JSON loader without an output pane.</p><div class="card-links"><a href="./json.html">Open json.html →</a></div></article>
+        <article class="card"><h3><code>split-render</code></h3><p>Left Monaco editor paired with a right white HTML output block.</p><div class="card-links"><a href="./split-render.html">Open split-render.html →</a></div></article>
+        <article class="card"><h3><code>new-window</code></h3><p>Tab 1 studio + Tab 2 <code>output.html</code> synced via <code>BroadcastChannel</code>.</p><div class="card-links"><a href="./new-window.html">Open new-window.html →</a></div></article>
+      </div>
     </section>
   </main>
 

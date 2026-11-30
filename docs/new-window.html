@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>monaco-json-studio-single — new-window Command</title>
+  <link rel="stylesheet" href="./docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html">
+      <span>monaco-json-studio-single</span>
+      <span class="badge">Studio · Single (v7)</span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">Overview</a>
+      <a href="./story.html">Story</a>
+      <a class="active" href="./npx-usage.html">npx Usage</a>
+      <a href="./npm-usage.html">npm Usage</a>
+      <a href="./dependencies.html">Dependencies</a>
+      <a href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs ↗</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Command 3: <code>new-window</code> (Tab 1 Editor + Tab 2 Output)</h1>
+      <p>Generates <code>index.html</code> (Tab 1 Monaco editor) and <code>output.html</code> (Tab 2 white HTML stage) inside the same folder, synchronized via <code>localStorage</code> and <code>BroadcastChannel</code>.</p>
+      <div class="pill-links">
+        <a class="btn" href="./json.html">json</a>
+        <a class="btn" href="./split-render.html">split-render</a>
+        <a class="btn primary" href="./new-window.html">new-window</a>
+        <a class="btn" href="../examples/v7/new-window/">Open Example ↗</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>Run with Example Script</h2>
+      <pre><code>node .\examples\create-single-studio.mjs "" .\examples\v7\new-window new-window</code></pre>
+      <p>Run from <code>monaco-json-studio-single/</code>. Uses <code>""</code> for the default local JSON file, writes to <code>./examples/v7/new-window</code>, and generates both <code>index.html</code> and <code>output.html</code>.</p>
+    </section>
+
+    <section>
+      <h2>Run with CLI (<code>bin</code> / <code>npx</code>)</h2>
+      <pre><code>node .\bin\index.js "" .\examples\v7\new-window new-window
+
+# With npx (or with an initial JSON URL)
+npx monaco-json-studio-single "" ./my-tab-studio new-window
+npx monaco-json-studio-single https://example.com/data.json ./my-tab-studio new-window</code></pre>
+    </section>
+
+    <section>
+      <h2>Programmatic (<code>npm</code>) Equivalent</h2>
+      <pre><code>import { createSingleStudio } from 'monaco-json-studio-single';
+
+createSingleStudio('', './examples/v7/new-window', 'new-window');</code></pre>
+    </section>
+
+    <section>
+      <h2>Generated Files &amp; Behavior</h2>
+      <ul>
+        <li>Clicking <strong>Render</strong> in <code>index.html</code> saves the payload to <code>localStorage</code>, broadcasts on <code>BroadcastChannel('monaco-json-studio')</code>, and opens/focuses <code>./output.html</code>.</li>
+        <li><code>output.html</code> loads <code>js/render/output-page.js</code>, hydrates from <code>localStorage</code> on open, and updates live via <code>BroadcastChannel</code> using the shared <code>renderStage()</code> helper.</li>
+        <li>Serve over HTTP (e.g. <code>npx serve</code>) rather than <code>file://</code> so both tabs share the same browser origin.</li>
+        <li>Stops before writing if the destination folder already exists. Remove the existing folder first before regenerating (<code>Remove-Item .\examples\v7\new-window -Recurse -Force</code>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    KeshavSoft · <a style="color:var(--accent-cyan)" href="https://www.npmjs.com/package/monaco-json-studio-single">npm</a> · <a style="color:var(--accent-cyan)" href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub</a> · <a style="color:var(--accent-cyan)" href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs</a>
+  </footer>
+</body>
+</html>

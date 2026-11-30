@@ -10,7 +10,7 @@
   <header class="site-header">
     <a class="brand" href="./index.html">
       <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v6)</span>
+      <span class="badge">Studio · Single (v7)</span>
     </a>
     <nav class="nav">
       <a href="./index.html">Overview</a>
@@ -31,13 +31,19 @@
     <section>
       <h2>Install &amp; Import</h2>
       <pre><code>npm install monaco-json-studio-single</code></pre>
-      <pre><code>import { createSingleStudio } from 'monaco-json-studio-single';
+      <pre><code>import { createSingleStudio, OUTPUT_TYPES } from 'monaco-json-studio-single';
 
 const folderPath = createSingleStudio(
   'https://example.com/data.json',
-  './my-json-studio'
+  './my-json-studio',
+  'split-render'
 );</code></pre>
-      <p>The single public function takes fetchUrl first and folderName second. The URL defaults to empty; the folder defaults to ./monaco-json-studio-single.</p>
+      <p><code>createSingleStudio</code> takes <code>fetchUrl</code> (default <code>''</code>), <code>folderName</code> (default <code>'./monaco-json-studio-single'</code>), and <code>outputType</code> (<code>'json'</code>, <code>'split-render'</code>, or <code>'new-window'</code>; default <code>'json'</code>).</p>
+      <div class="pill-links">
+        <a class="btn" href="./json.html">json Guide</a>
+        <a class="btn" href="./split-render.html">split-render Guide</a>
+        <a class="btn" href="./new-window.html">new-window Guide</a>
+      </div>
     </section>
   </main>
 

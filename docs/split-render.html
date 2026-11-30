@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>monaco-json-studio-single — split-render Command</title>
+  <link rel="stylesheet" href="./docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html">
+      <span>monaco-json-studio-single</span>
+      <span class="badge">Studio · Single (v7)</span>
+    </a>
+    <nav class="nav">
+      <a href="./index.html">Overview</a>
+      <a href="./story.html">Story</a>
+      <a class="active" href="./npx-usage.html">npx Usage</a>
+      <a href="./npm-usage.html">npm Usage</a>
+      <a href="./dependencies.html">Dependencies</a>
+      <a href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs ↗</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Command 2: <code>split-render</code> (50/50 Split + Inline Stage)</h1>
+      <p>Generates a 50/50 split workspace with the Monaco JSON loader on the left and a white HTML <code>#renderOutput</code> stage pane on the right, wired to the header <strong>Render</strong> button.</p>
+      <div class="pill-links">
+        <a class="btn" href="./json.html">json</a>
+        <a class="btn primary" href="./split-render.html">split-render</a>
+        <a class="btn" href="./new-window.html">new-window</a>
+        <a class="btn" href="../examples/v7/split-render/">Open Example ↗</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>Run with Example Script</h2>
+      <pre><code>node .\examples\create-single-studio.mjs "" .\examples\v7\split-render split-render</code></pre>
+      <p>Run from <code>monaco-json-studio-single/</code>. Uses <code>""</code> for the default local JSON file, writes into <code>./examples/v7/split-render</code>, and enables the <code>split-render</code> layout.</p>
+    </section>
+
+    <section>
+      <h2>Run with CLI (<code>bin</code> / <code>npx</code>)</h2>
+      <pre><code>node .\bin\index.js "" .\examples\v7\split-render split-render
+
+# With npx (or with an initial JSON URL)
+npx monaco-json-studio-single "" ./my-split-studio split-render
+npx monaco-json-studio-single https://example.com/data.json ./my-split-studio split-render</code></pre>
+    </section>
+
+    <section>
+      <h2>Programmatic (<code>npm</code>) Equivalent</h2>
+      <pre><code>import { createSingleStudio } from 'monaco-json-studio-single';
+
+createSingleStudio('', './examples/v7/split-render', 'split-render');</code></pre>
+    </section>
+
+    <section>
+      <h2>Generated Files &amp; Behavior</h2>
+      <ul>
+        <li><code>index.html</code> wraps the 1-pane Monaco editor and the white <code>#renderOutput</code> stage card side-by-side inside <code>.studio-split</code>.</li>
+        <li>Clicking <strong>Render</strong> invokes <code>js/render/index.js</code> (from <code>split-render.js</code>), which calls <code>renderStage()</code> in <code>js/render/stage.js</code> to update <code>#renderOutput</code> inline.</li>
+        <li>Stops before writing if the destination folder already exists. Remove the existing folder first before regenerating (<code>Remove-Item .\examples\v7\split-render -Recurse -Force</code>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    KeshavSoft · <a style="color:var(--accent-cyan)" href="https://www.npmjs.com/package/monaco-json-studio-single">npm</a> · <a style="color:var(--accent-cyan)" href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub</a> · <a style="color:var(--accent-cyan)" href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs</a>
+  </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "name": "monaco-json-studio-single",
-  "version": "1.6.1",
+  "version": "1.7.1",
   "description": "Create a single-pane Monaco JSON Studio from a fetch URL and output folder.",
   "publishConfig": {
     "access": "public"
@@ -26,7 +26,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --check src/index.js && node --check src/v1/index.js && node --check src/v2/index.js && node --check src/v3/index.js && node --check src/v4/index.js && node --check src/v5/index.js && node --check src/v6/index.js && node --check src/v6/outputFiles/index.js && node --check bin/index.js"
+    "test": "node --check src/index.js && node --check src/v4/index.js && node --check src/v5/index.js && node --check src/v6/index.js && node --check src/v6/outputFiles/index.js && node --check src/v7/index.js && node --check assets/v7/js/index.js && node --check assets/v7/js/render/stage.js && node --check assets/v7/js/render/json.js && node --check assets/v7/js/render/split-render.js && node --check assets/v7/js/render/new-window.js && node --check assets/v7/js/render/output-page.js && node --check bin/index.js"
   },
   "dependencies": {
     "handlebars": "^4.7.10",
