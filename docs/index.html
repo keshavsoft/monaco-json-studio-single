@@ -3,59 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>monaco-json-studio-single — Overview</title>
+  <title>Monaco JSON Studio Single · Documentation</title>
   <link rel="stylesheet" href="./docs.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="./index.html">
-      <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v8)</span>
-    </a>
-    <nav class="nav">
-      <a class="active" href="./index.html">Overview</a>
-      <a href="./story.html">Story</a>
-      <a href="./npx-usage.html">npx Usage</a>
-      <a href="./npm-usage.html">npm Usage</a>
-      <a href="./dependencies.html">Dependencies</a>
-      <a href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs ↗</a>
-    </nav>
-  </header>
-
   <main class="container">
-    
-    <div class="hero">
-      <h1>monaco-json-studio-single</h1>
-      <p>Generate a single-pane Monaco JSON Studio with a clear, validated CLI: required output directory, optional output type, and optional initial JSON URL.</p>
-      <div class="pill-links">
-        <a class="btn primary" href="./npx-usage.html">V8 CLI Guide</a>
-        <a class="btn" href="https://www.npmjs.com/package/monaco-json-studio-single">npm Package</a>
-        <a class="btn" href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub Repo</a>
-        <a class="btn" href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs</a>
-      </div>
-    </div>
+    <header class="hero">
+      <p>KESHAVSOFT · V14 · 1.14.0</p>
+      <h1>Monaco JSON Studio Single</h1>
+      <p>A CLI-generated JSON authoring environment with three presentation modes and Bootstrap 5 layout styling.</p>
+      <p><a href="https://www.npmjs.com/package/monaco-json-studio-single">View package on npm ↗</a> · <a href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub repository ↗</a></p>
+    </header>
     <section>
-      <h2>Documentation Map</h2>
-      <div class="grid">
-        <article class="card"><h3>Story</h3><p>Scope and architectural rationale behind this package.</p><div class="card-links"><a href="./story.html">Read Story →</a></div></article>
-        <article class="card"><h3>npx Usage</h3><p>CLI commands, flags, and output behavior.</p><div class="card-links"><a href="./npx-usage.html">Read CLI Guide →</a></div></article>
-        <article class="card"><h3>npm Usage</h3><p>Programmatic JavaScript API and exports.</p><div class="card-links"><a href="./npm-usage.html">Read API Guide →</a></div></article>
-        <article class="card"><h3>Dependencies</h3><p>Upstream packages and downstream consumers.</p><div class="card-links"><a href="./dependencies.html">View Graph →</a></div></article>
-      </div>
+      <h2>Get started</h2>
+      <pre><code>npx monaco-json-studio-single@1.14.0 --help
+npx monaco-json-studio-single@1.14.0 --type single --out ./studio</code></pre>
     </section>
-
     <section>
-      <h2>V8 Studio Output Types</h2>
-      <div class="grid">
-        <article class="card"><h3><code>json</code></h3><p>Default 1-pane Monaco JSON loader with no output stage.</p><div class="card-links"><a href="./json.html">Guide →</a><a href="./v7/json/">Live Demo ↗</a></div></article>
-        <article class="card"><h3><code>split-render</code></h3><p>Monaco editor alongside an output preview.</p><div class="card-links"><a href="./split-render.html">Guide →</a><a href="./v7/split-render/">Live Demo ↗</a></div></article>
-        <article class="card"><h3><code>new-window</code></h3><p>Editor plus a separate <code>output.html</code> page.</p><div class="card-links"><a href="./new-window.html">Guide →</a><a href="./v7/new-window/">Live Demo ↗</a></div></article>
-      </div>
+      <h2>Choose a presentation</h2>
+      <ul>
+        <li><strong>Single IDE:</strong> one Monaco editor in the full workspace.</li>
+        <li><strong>Split Render:</strong> editor on the left and preview on the right.</li>
+        <li><strong>New Tab:</strong> editor in the studio and output in a separate tab.</li>
+      </ul>
+      <p><a href="./npx-usage.html">Read CLI usage and examples →</a></p>
+    </section>
+    <section>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="./npx-usage.html">NPX / CLI usage</a></li>
+        <li><a href="./npm-usage.html">NPM / JavaScript API usage</a></li>
+        <li><a href="./story.html">Project story and architecture</a></li>
+        <li><a href="./dependencies.html">Dependencies</a></li>
+        <li><a href="../examples/v14/README.md">V14 examples</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Package links</h2>
+      <ul>
+        <li><a href="https://www.npmjs.com/package/monaco-json-studio-single">npm package page</a></li>
+        <li><a href="https://www.npmjs.com/package/monaco-json-studio-single?activeTab=versions">npm versions</a></li>
+        <li><a href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub source</a></li>
+      </ul>
     </section>
   </main>
-
-  <footer class="site-footer">
-    KeshavSoft · <a style="color:var(--accent-cyan)" href="https://www.npmjs.com/package/monaco-json-studio-single">npm</a> · <a style="color:var(--accent-cyan)" href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub</a> · <a style="color:var(--accent-cyan)" href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs</a>
-  </footer>
 </body>
 </html>

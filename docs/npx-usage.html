@@ -2,20 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>V14 · NPX Usage</title><link rel="stylesheet" href="./docs.css">
+  <title>Monaco JSON Studio Single · NPX CLI</title><link rel="stylesheet" href="./docs.css">
 </head>
 <body>
-  <main class="container">
-    <header class="hero"><p>MONACO JSON STUDIO SINGLE · V14</p><h1>NPX CLI Usage</h1><p>Three named inputs: presentation type, output folder, and optional initial JSON URL.</p></header>
-    <section><h2>Help</h2><pre><code>npx monaco-json-studio-single --help</code></pre></section>
-    <section><h2>1. Single IDE</h2><pre><code>npx monaco-json-studio-single --type single --out ./studio-single</code></pre><p>One Monaco editor fills the workspace.</p></section>
-    <section><h2>2. Split render</h2><pre><code>npx monaco-json-studio-single --type split-render --out ./studio-split --url https://example.com/form.json</code></pre><p>Monaco and the output preview are displayed side by side.</p></section>
-    <section><h2>3. New tab</h2><pre><code>npx monaco-json-studio-single --type new-tab --out ./studio-new-tab --url https://example.com/form.json</code></pre><p>Render opens the separate output page in a new browser tab.</p></section>
-    <section><h2>Options</h2><table><thead><tr><th>Option</th><th>Required</th><th>Purpose</th></tr></thead><tbody><tr><td><code>--type</code></td><td>Yes</td><td>single | split-render | new-tab</td></tr><tr><td><code>--out</code></td><td>Yes</td><td>Destination folder; must not already exist</td></tr><tr><td><code>--url</code></td><td>No</td><td>Initial JSON URL (HTTP/HTTPS)</td></tr><tr><td><code>--help</code></td><td>No</td><td>Print help</td></tr></tbody></table><p>Options can appear in any order. Both <code>--out ./studio</code> and <code>--out=./studio</code> are supported.</p></section>
-    <section><h2>URL and CORS</h2><p>The URL is used as the initial JSON source. The browser fetches it when the studio loads. The remote server must permit cross-origin browser requests through CORS.</p></section>
-    <section><h2>Local package test</h2><pre><code>npm test
+<main class="container">
+  <header class="hero">
+    <p>MONACO JSON STUDIO SINGLE · V14 / 1.14.0</p>
+    <h1>NPX / CLI Usage</h1>
+    <p>Three named inputs: presentation type, output folder, and optional initial JSON URL.</p>
+    <p><a href="https://www.npmjs.com/package/monaco-json-studio-single">Open npm package ↗</a> · <a href="./index.html">Documentation home</a></p>
+  </header>
+  <section><h2>1. Check CLI help</h2><pre><code>npx monaco-json-studio-single@1.14.0 --help</code></pre></section>
+  <section><h2>2. Single IDE</h2><pre><code>npx monaco-json-studio-single@1.14.0 --type single --out ./studio-single</code></pre><p>One Monaco editor fills the workspace.</p></section>
+  <section><h2>3. Split Render</h2><pre><code>npx monaco-json-studio-single@1.14.0 --type split-render --out ./studio-split --url https://example.com/form.json</code></pre><p>Monaco appears on the left and the preview region on the right. Bootstrap's responsive grid stacks the columns on smaller screens.</p></section>
+  <section><h2>4. New Tab</h2><pre><code>npx monaco-json-studio-single@1.14.0 --type new-tab --out ./studio-new-tab --url https://example.com/form.json</code></pre><p>The Render control opens the generated output page in another browser tab.</p></section>
+  <section><h2>Options</h2><table><thead><tr><th>Option</th><th>Required</th><th>Purpose</th></tr></thead><tbody>
+    <tr><td><code>--type</code></td><td>Yes</td><td><code>single</code>, <code>split-render</code>, or <code>new-tab</code></td></tr>
+    <tr><td><code>--out</code></td><td>Yes</td><td>Output directory. It must not already exist.</td></tr>
+    <tr><td><code>--url</code></td><td>No</td><td>Initial JSON source URL. Must be absolute HTTP or HTTPS.</td></tr>
+    <tr><td><code>--help</code>, <code>-h</code></td><td>No</td><td>Print help.</td></tr>
+  </tbody></table><p>Options can appear in any order. These forms are both supported: <code>--out ./studio</code> and <code>--out=./studio</code>.</p></section>
+  <section><h2>Initial JSON URL</h2><p>The CLI stores the URL as the studio's initial JSON source. The browser fetches it when the generated studio loads. The URL must return JSON, and the remote server must allow cross-origin requests (CORS). The CLI does not download the JSON while generating the project.</p></section>
+  <section><h2>Test a local checkout</h2><pre><code>npm install
+npm test
 node bin/index.js --type single --out ./test-single
 node bin/index.js --type split-render --out ./test-split
-node bin/index.js --type new-tab --out ./test-new-tab</code></pre></section>
-  </main>
+node bin/index.js --type new-tab --out ./test-new-tab</code></pre><p>Serve the generated directory over HTTP. Test in a browser using the local server URL rather than opening the HTML directly with <code>file://</code>.</p></section>
+  <footer><p><a href="./index.html">Documentation home</a> · <a href="./npm-usage.html">NPM usage</a> · <a href="https://www.npmjs.com/package/monaco-json-studio-single">npm package ↗</a></p></footer>
+</main>
 </body></html>

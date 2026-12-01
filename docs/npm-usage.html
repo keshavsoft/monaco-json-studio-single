@@ -1,60 +1,20 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>monaco-json-studio-single — npm Usage</title>
-  <link rel="stylesheet" href="./docs.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="./index.html">
-      <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v8)</span>
-    </a>
-    <nav class="nav">
-      <a href="./index.html">Overview</a>
-      <a href="./story.html">Story</a>
-      <a href="./npx-usage.html">npx Usage</a>
-      <a class="active" href="./npm-usage.html">npm Usage</a>
-      <a href="./dependencies.html">Dependencies</a>
-      <a href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs ↗</a>
-    </nav>
-  </header>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Monaco JSON Studio Single · NPM Usage</title><link rel="stylesheet" href="./docs.css"></head>
+<body><main class="container">
+<header class="hero"><p>MONACO JSON STUDIO SINGLE · V14</p><h1>NPM / JavaScript API</h1><p>Use the CLI for project generation or import the generator from JavaScript.</p><p><a href="https://www.npmjs.com/package/monaco-json-studio-single">View on npm ↗</a> · <a href="./index.html">Documentation home</a></p></header>
+<section><h2>Run with NPX</h2><pre><code>npx monaco-json-studio-single@1.14.0 --type single --out ./studio</code></pre><p>NPX downloads and executes the package version requested. No global install is required.</p></section>
+<section><h2>Install as a dependency</h2><pre><code>npm install monaco-json-studio-single</code></pre></section>
+<section><h2>Import the generator</h2><pre><code>import { createSingleStudio, OUTPUT_TYPES } from 'monaco-json-studio-single';
 
-  <main class="container">
-    
-    <div class="hero">
-      <h1>Programmatic (<code>npm</code>) Usage</h1>
-      <p>Use the programmatic JavaScript API from a Node.js ESM project. The named CLI options do not change this API signature.</p>
-    </div>
-    <section>
-      <h2>Install &amp; Import</h2>
-      <pre><code>npm install monaco-json-studio-single</code></pre>
-      <pre><code>import { createSingleStudio, OUTPUT_TYPES } from 'monaco-json-studio-single';
-
-const folderPath = createSingleStudio(
-  'https://example.com/data.json',
-  './my-json-studio',
+const outputFolder = createSingleStudio(
+  'https://example.com/form.json',
+  './my-studio',
   'split-render'
-);</code></pre>
-      <p>The JavaScript API retains its positional signature: <code>createSingleStudio(fetchUrl, folderName, outputType)</code>. The arguments are the initial URL, output directory, and output type, respectively. Defaults are an empty URL, the package's default output directory, and <code>json</code>. The CLI is a separate interface and uses <code>--out</code>, <code>--type</code>, and <code>--url</code>.</p>
-      <h2>CLI vs. JavaScript API</h2>
-      <pre><code># CLI: named options
-npx monaco-json-studio-single --out ./my-studio --type split-render --url https://example.com/data.json
+);
 
-// JavaScript API: positional function arguments
-createSingleStudio('https://example.com/data.json', './my-studio', 'split-render');</code></pre>
-      <div class="pill-links">
-        <a class="btn" href="./json.html">json Guide</a>
-        <a class="btn" href="./split-render.html">split-render Guide</a>
-        <a class="btn" href="./new-window.html">new-window Guide</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    KeshavSoft · <a style="color:var(--accent-cyan)" href="https://www.npmjs.com/package/monaco-json-studio-single">npm</a> · <a style="color:var(--accent-cyan)" href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub</a> · <a style="color:var(--accent-cyan)" href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs</a>
-  </footer>
-</body>
-</html>
+console.log(outputFolder);
+console.log(OUTPUT_TYPES);</code></pre><p>The current programmatic API uses the positional signature <code>createSingleStudio(fetchUrl, folderName, mode)</code>. The CLI uses named options; this does not change the JavaScript API signature.</p></section>
+<section><h2>Mode values</h2><ul><li><code>single</code> — single editor.</li><li><code>split-render</code> — editor and preview side by side.</li><li><code>new-tab</code> — output page in a separate tab.</li></ul></section>
+<section><h2>Links</h2><ul><li><a href="https://www.npmjs.com/package/monaco-json-studio-single">npm package</a></li><li><a href="https://www.npmjs.com/package/monaco-json-studio-single?activeTab=versions">Published versions</a></li><li><a href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub repository</a></li></ul></section>
+</main></body></html>

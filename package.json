@@ -1,6 +1,6 @@
 {
   "name": "monaco-json-studio-single",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "description": "Generate Bootstrap 5 Monaco JSON Studio layouts with a named CLI for type, output folder, and initial JSON URL.",
   "publishConfig": {
     "access": "public"
