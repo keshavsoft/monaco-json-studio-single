@@ -1,1 +1,1 @@
-export { createSingleStudio } from './v10/index.js';
+export { createSingleStudio } from './v12/index.js';

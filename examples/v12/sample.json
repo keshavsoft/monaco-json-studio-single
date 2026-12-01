@@ -1,0 +1,27 @@
+{
+  "tagName": "section",
+  "attributes": {
+    "class": "container py-4"
+  },
+  "children": [
+    {
+      "tagName": "div",
+      "attributes": {
+        "class": "alert alert-success shadow-sm",
+        "role": "status"
+      },
+      "children": [
+        {
+          "tagName": "h1",
+          "attributes": { "class": "h4 alert-heading" },
+          "text": "Bootstrap 5 preview"
+        },
+        {
+          "tagName": "p",
+          "attributes": { "class": "mb-0" },
+          "text": "This interface is described by JSON and styled with Bootstrap classes."
+        }
+      ]
+    }
+  ]
+}
