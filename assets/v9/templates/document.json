@@ -1,0 +1,16 @@
+{
+  "tagName": "html",
+  "attributes": {
+    "lang": "en"
+  },
+  "children": [
+    {
+      "tagName": "head",
+      "rawHtml": "{{HEAD_HTML}}"
+    },
+    {
+      "tagName": "body",
+      "rawHtml": "{{BODY_HTML}}"
+    }
+  ]
+}

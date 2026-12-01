@@ -1,0 +1,15 @@
+{
+  "example": "Declarative specification placeholder",
+  "purpose": "Load this JSON into Monaco, edit it, and click Render to send it to output.html.",
+  "items": [
+    {
+      "name": "Header"
+    },
+    {
+      "name": "Body"
+    },
+    {
+      "name": "Footer"
+    }
+  ]
+}
