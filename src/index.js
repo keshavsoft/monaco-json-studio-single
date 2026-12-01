@@ -1,1 +1,1 @@
-export { createSingleStudio, OUTPUT_TYPES } from './v9/index.js';
+export { createSingleStudio, OUTPUT_TYPES } from './v10/index.js';
