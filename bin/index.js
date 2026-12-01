@@ -1,16 +1,61 @@
 #!/usr/bin/env node
-import { createSingleStudio } from '../src/index.js';
 
-const [fetchUrl = '', folderName = './monaco-json-studio-single', mode = 'single', ...rest] = process.argv.slice(2);
-const modes = ['single', 'split-render', 'new-tab'];
-const help = () => console.log(`Monaco JSON Studio Single · Bootstrap 5 (v12)\n\nUsage:\n  npx monaco-json-studio-single [fetch-url] [folder] [mode]\n\nModes:\n  ${modes.join(' | ')}\n\nExamples:\n  npx monaco-json-studio-single "" ./studio single\n  npx monaco-json-studio-single "" ./studio-split split-render\n  npx monaco-json-studio-single "" ./studio-new-tab new-tab`);
-if (process.argv.includes('--help') || process.argv.includes('-h')) { help(); process.exit(0); }
-if (rest.length || !modes.includes(mode)) { console.error(`Invalid mode. Choose: ${modes.join(', ')}`); help(); process.exit(1); }
+const HELP = `Monaco JSON Studio Single · V14
+
+Usage:
+  npx monaco-json-studio-single --type <type> --out <folder> [--url <json-url>]
+
+Options:
+  --type <type>   Required. single | split-render | new-tab
+  --out <folder>  Required. Output folder to generate
+  --url <url>     Optional. Initial JSON URL (HTTP or HTTPS)
+  --help, -h      Show this help
+
+Examples:
+  npx monaco-json-studio-single --type single --out ./studio
+  npx monaco-json-studio-single --type split-render --out ./studio-split --url https://example.com/form.json
+  npx monaco-json-studio-single --type new-tab --out ./studio-new-tab --url https://example.com/form.json
+
+Options may appear in any order. --key=value syntax is also supported.
+`;
+
+function parseArgs(args) {
+    const options = {};
+    for (let index = 0; index < args.length; index += 1) {
+        const token = args[index];
+        if (token === '--help' || token === '-h') return { help: true };
+        if (!token.startsWith('--')) throw new Error(`Unexpected argument: ${token}`);
+        const [key, ...valueParts] = token.slice(2).split('=');
+        if (!['type', 'out', 'url'].includes(key)) throw new Error(`Unknown option: --${key}`);
+        if (Object.hasOwn(options, key)) throw new Error(`Option --${key} was provided more than once.`);
+        const value = valueParts.length ? valueParts.join('=') : args[++index];
+        if (!value || value.startsWith('--')) throw new Error(`Option --${key} requires a value.`);
+        options[key] = value;
+    }
+    return options;
+}
+
 try {
-    const output = createSingleStudio(fetchUrl, folderName, mode);
-    console.log(`Generated ${mode} Bootstrap 5 studio: ${output}`);
-    console.log(`Open ${output}/index.html`);
+    const options = parseArgs(process.argv.slice(2));
+    if (options.help || process.argv.length === 2) {
+        console.log(HELP);
+        process.exit(0);
+    }
+    if (!options.out) throw new Error('Missing required option: --out <folder>.');
+    if (!options.type) throw new Error('Missing required option: --type <single|split-render|new-tab>.');
+    const type = options.type;
+    const allowedTypes = ['single', 'split-render', 'new-tab'];
+    if (!allowedTypes.includes(type)) throw new Error(`Invalid --type "${type}". Choose: ${allowedTypes.join(', ')}.`);
+    if (options.url) {
+        let parsed;
+        try { parsed = new URL(options.url); }
+        catch { throw new Error('--url must be an absolute HTTP or HTTPS URL.'); }
+        if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('--url must use http:// or https://.');
+    }
+    const { createSingleStudio } = await import('../src/index.js');
+    const output = createSingleStudio(options.url || '', options.out, type);
+    console.log(`\nMonaco JSON Studio generated successfully.\nType: ${type}\nFolder: ${output}\nOpen: ${output}/index.html\n`);
 } catch (error) {
-    console.error(`Generation failed: ${error.message}`);
+    console.error(`\nError: ${error.message}\nRun with --help to see usage.\n`);
     process.exit(1);
 }
