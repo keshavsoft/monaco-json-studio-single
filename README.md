@@ -1,131 +1,107 @@
 # Monaco JSON Studio Single
 
-**V8 · npm package version 1.8.0**
+**V14 · npm package version 1.14.0**
 
-Monaco JSON Studio Single generates a ready-to-open, single-editor JSON workspace. V8 gives the CLI one clear contract: choose an output directory with `--out`, optionally choose a presentation with `--type`, and optionally provide an initial JSON URL with `--url`.
-
-The CLI uses named options rather than positional arguments. This removes the need for empty-string placeholders and prevents a URL from accidentally being interpreted as an output directory.
+Generate a Bootstrap 5 Monaco JSON Studio using a clear named-option CLI. Choose the presentation type, output folder, and optional initial JSON URL independently.
 
 ## Quick start
 
 ```bash
-# Display the complete help guide
-npx monaco-json-studio-single
-
-# Or request help explicitly
 npx monaco-json-studio-single --help
-
-# Generate the default JSON studio
-npx monaco-json-studio-single --out ./my-json-studio
+npx monaco-json-studio-single --type single --out ./studio
 ```
 
-## CLI options
+## CLI contract
 
-| Option | Required | Default | Description |
-| --- | --- | --- | --- |
-| `--out <directory>` | Yes | — | Directory where the studio will be generated. The destination must not already exist. |
-| `--type <type>` | No | `json` | Studio presentation: `json`, `split-render`, or `new-window`. |
-| `--url <url>` | No | Empty | Absolute HTTP or HTTPS URL for the initial JSON document. |
-| `--help`, `-h` | No | — | Print the CLI help guide. Invoking the CLI without arguments also prints help. |
+| Option | Required | Description |
+|---|---:|---|
+| `--type <type>` | Yes | `single`, `split-render`, or `new-tab`. |
+| `--out <folder>` | Yes | Destination folder. It must not already exist. |
+| `--url <url>` | No | Initial JSON source URL. Must be an absolute HTTP(S) URL. |
+| `--help`, `-h` | No | Display usage and examples. |
 
-Options can be supplied in any order and support both separated and equals forms:
+Both `--type` and `--out` are required. `--url` is optional. Options can appear in any order and support `--key=value` syntax.
+
+### Single IDE
 
 ```bash
---out ./my-studio
---out=./my-studio
---type split-render
---type=split-render
---url https://example.com/data.json
---url=https://example.com/data.json
+npx monaco-json-studio-single --type single --out ./studio-single
 ```
 
-## Output types
-
-| Type | Generated experience |
-| --- | --- |
-| `json` | One-pane Monaco JSON editor. This is the default. |
-| `split-render` | Monaco editor alongside an output preview. |
-| `new-window` | Monaco editor plus a separate `output.html` page. |
-
-## Examples
+### Split render (50/50)
 
 ```bash
-# Default one-pane editor
-npx monaco-json-studio-single --out ./examples/v8/json
-
-# Editor with a side-by-side preview
-npx monaco-json-studio-single --out ./examples/v8/split-render --type split-render
-
-# Editor with a separate output page
-npx monaco-json-studio-single --out ./examples/v8/new-window --type new-window
-
-# Start with a remote JSON document
-npx monaco-json-studio-single --out ./remote-json --url https://example.com/data.json
-
-# Combine presentation and initial URL
-npx monaco-json-studio-single --out ./remote-window --type new-window --url https://example.com/data.json
+npx monaco-json-studio-single --type split-render --out ./studio-split --url https://example.com/form.json
 ```
 
-## Validation and safety rules
-
-The CLI validates all supplied options before generating files. It rejects:
-
-- A missing or empty `--out` value.
-- An unknown option or an option supplied more than once.
-- An option without its value.
-- An unsupported `--type` value.
-- A malformed URL or a URL that does not use `http://` or `https://`.
-- An output destination that already exists. Existing files are not overwritten.
-
-On an error, the CLI prints the reason and points to `--help`.
-
-### Initial URL and CORS
-
-The URL is configured as the studio's initial JSON source. The generated studio loads it in the browser; the remote server must permit the browser request through CORS. A valid URL does not guarantee that the remote server will allow the request.
-
-## npm / JavaScript API
-
-Install the package in a Node.js ESM project:
+### New tab output
 
 ```bash
-npm install monaco-json-studio-single
+npx monaco-json-studio-single --type new-tab --out ./studio-new-tab --url https://example.com/form.json
 ```
 
-Use the programmatic API:
+The URL is optional in every mode. It configures the initial JSON source; the browser fetches it when the generated studio opens. The remote server must permit cross-origin access (CORS).
+
+## New-tab Render behavior
+
+The Render action opens `output.html` directly from the button interaction, then transfers the editor JSON through same-origin local storage and BroadcastChannel when available. If the browser blocks the popup, the studio reports that the user must allow pop-ups and click Render again.
+
+## Output structure
+
+```text
+studio-single/
+├── index.html
+├── output.html
+├── css/
+├── data/
+└── js/
+    ├── index.js
+    ├── state.js
+    ├── mode.js
+    ├── events/
+    ├── monaco/
+    ├── body/
+    ├── footer/
+    └── render/
+```
+
+## Local testing before publishing
+
+```bash
+npm test
+node bin/index.js --type single --out ./test-single
+node bin/index.js --type split-render --out ./test-split
+node bin/index.js --type new-tab --out ./test-new-tab
+```
+
+Serve a generated folder over HTTP (for example, with `npx http-server ./test-new-tab`) and open its `index.html`. Browser module loading and Monaco assets should be tested over HTTP rather than `file://`.
+
+## JavaScript API
 
 ```js
 import { createSingleStudio, OUTPUT_TYPES } from 'monaco-json-studio-single';
 
-const folderPath = createSingleStudio(
-  'https://example.com/data.json',
-  './my-json-studio',
+const outputFolder = createSingleStudio(
+  'https://example.com/form.json',
+  './my-studio',
   'split-render'
 );
 
-console.log(folderPath);
-console.log(OUTPUT_TYPES);
+console.log(outputFolder, OUTPUT_TYPES);
 ```
 
-The JavaScript API is separate from the CLI interface. Its existing positional signature remains:
-
-```js
-createSingleStudio(fetchUrl, folderName, outputType);
-```
-
-Defaults are an empty `fetchUrl`, the package's default folder name, and `json` output. The named CLI flags do not change this programmatic API.
+The programmatic API retains its positional signature: `createSingleStudio(fetchUrl, folderName, mode)`.
 
 ## Documentation
 
+- [CLI / npx usage](docs/npx-usage.html)
+- [npm usage](docs/npm-usage.html)
 - [Project story](docs/story.html)
-- [CLI / npx guide](docs/npx-usage.html)
-- [npm API guide](docs/npm-usage.html)
-- [Output types](docs/json.html), [split-render](docs/split-render.html), and [new-window](docs/new-window.html)
-- [Dependencies](docs/dependencies.html)
+- [Examples](examples/v14/README.md)
 
-## Package details
+## Package
 
 - Package: `monaco-json-studio-single`
 - CLI: `monaco-json-studio-single`
-- Project generation: V8
-- Package version: `1.8.0`
+- Version: `1.14.0`
 - License: MIT

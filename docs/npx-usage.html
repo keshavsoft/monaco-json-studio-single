@@ -1,98 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>monaco-json-studio-single — npx Usage</title>
-  <link rel="stylesheet" href="./docs.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V14 · NPX Usage</title><link rel="stylesheet" href="./docs.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="./index.html">
-      <span>monaco-json-studio-single</span>
-      <span class="badge">Studio · Single (v8)</span>
-    </a>
-    <nav class="nav">
-      <a href="./index.html">Overview</a>
-      <a href="./story.html">Story</a>
-      <a class="active" href="./npx-usage.html">npx Usage</a>
-      <a href="./npm-usage.html">npm Usage</a>
-      <a href="./dependencies.html">Dependencies</a>
-      <a href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs ↗</a>
-    </nav>
-  </header>
   <main class="container">
-    <div class="hero">
-      <h1>CLI (<code>npx</code>) Usage</h1>
-      <p>Run Monaco JSON Studio Single directly from the terminal. V8 uses named options instead of positional arguments.</p>
-    </div>
-    <section>
-      <h2>Start here</h2>
-      <pre><code># No arguments: display help
-npx monaco-json-studio-single
-
-# Explicit help
-npx monaco-json-studio-single --help
-
-# Generate the default studio
-npx monaco-json-studio-single --out ./my-json-studio</code></pre>
-      <p>The output directory is the only required value. The output type defaults to <code>json</code>; the initial JSON URL is optional.</p>
-    </section>
-    <section>
-      <h2>All supported options</h2>
-      <div class="table-wrap"><table><thead><tr><th>Option</th><th>Required</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td><code>--out &lt;directory&gt;</code></td><td>Yes</td><td>—</td><td>New directory where generated studio files are written.</td></tr>
-        <tr><td><code>--type &lt;type&gt;</code></td><td>No</td><td><code>json</code></td><td>One of <code>json</code>, <code>split-render</code>, or <code>new-window</code>.</td></tr>
-        <tr><td><code>--url &lt;url&gt;</code></td><td>No</td><td>Empty</td><td>Absolute HTTP(S) URL used as the initial JSON source.</td></tr>
-        <tr><td><code>--help</code>, <code>-h</code></td><td>No</td><td>—</td><td>Print the help guide. Also printed when no arguments are supplied.</td></tr>
-      </tbody></table></div>
-      <p>Options can appear in any order. Both separated and equals forms are supported: <code>--out ./studio</code> and <code>--out=./studio</code>.</p>
-    </section>
-    <section>
-      <h2>Output types</h2>
-      <div class="grid">
-        <article class="card"><h3><code>json</code></h3><p>One-pane Monaco JSON editor. This is the default.</p><div class="card-links"><a href="./json.html">Details →</a></div></article>
-        <article class="card"><h3><code>split-render</code></h3><p>Editor with an output preview beside it.</p><div class="card-links"><a href="./split-render.html">Details →</a></div></article>
-        <article class="card"><h3><code>new-window</code></h3><p>Editor plus a separate <code>output.html</code> page.</p><div class="card-links"><a href="./new-window.html">Details →</a></div></article>
-      </div>
-    </section>
-    <section>
-      <h2>Command examples</h2>
-      <pre><code># Default JSON studio
-npx monaco-json-studio-single --out ./examples/v8/json
-
-# Side-by-side preview
-npx monaco-json-studio-single --out ./examples/v8/split-render --type split-render
-
-# Separate output page
-npx monaco-json-studio-single --out ./examples/v8/new-window --type new-window
-
-# Start with a remote JSON URL
-npx monaco-json-studio-single --out ./remote-json --url https://example.com/data.json
-
-# Combine output type and initial URL
-npx monaco-json-studio-single --out ./remote-window --type new-window --url https://example.com/data.json</code></pre>
-    </section>
-    <section>
-      <h2>Validation rules</h2>
-      <ul>
-        <li><code>--out</code> must be present and have a non-empty value.</li>
-        <li><code>--type</code> must be exactly <code>json</code>, <code>split-render</code>, or <code>new-window</code>.</li>
-        <li><code>--url</code>, when provided, must be an absolute URL using <code>http://</code> or <code>https://</code>.</li>
-        <li>Unknown options, duplicate options, and options without values are rejected.</li>
-        <li>The destination must not already exist; existing output paths are not overwritten.</li>
-      </ul>
-      <p>On validation failure, the CLI prints the error and directs you to <code>--help</code>. Validation occurs before generation.</p>
-    </section>
-    <section>
-      <h2>Initial URL and browser access</h2>
-      <p><code>--url</code> configures the initial source in the generated studio. The browser makes the request when the studio runs. The remote server must permit cross-origin browser requests through CORS; a syntactically valid URL does not guarantee that the server will allow access.</p>
-    </section>
-    <section>
-      <h2>Previous positional syntax</h2>
-      <p>V8 no longer documents or accepts the old positional form <code>[fetch-url] [folder-name] [output-type]</code>. Use the named options above instead. In particular, do not use an empty-string placeholder for an omitted URL.</p>
-    </section>
+    <header class="hero"><p>MONACO JSON STUDIO SINGLE · V14</p><h1>NPX CLI Usage</h1><p>Three named inputs: presentation type, output folder, and optional initial JSON URL.</p></header>
+    <section><h2>Help</h2><pre><code>npx monaco-json-studio-single --help</code></pre></section>
+    <section><h2>1. Single IDE</h2><pre><code>npx monaco-json-studio-single --type single --out ./studio-single</code></pre><p>One Monaco editor fills the workspace.</p></section>
+    <section><h2>2. Split render</h2><pre><code>npx monaco-json-studio-single --type split-render --out ./studio-split --url https://example.com/form.json</code></pre><p>Monaco and the output preview are displayed side by side.</p></section>
+    <section><h2>3. New tab</h2><pre><code>npx monaco-json-studio-single --type new-tab --out ./studio-new-tab --url https://example.com/form.json</code></pre><p>Render opens the separate output page in a new browser tab.</p></section>
+    <section><h2>Options</h2><table><thead><tr><th>Option</th><th>Required</th><th>Purpose</th></tr></thead><tbody><tr><td><code>--type</code></td><td>Yes</td><td>single | split-render | new-tab</td></tr><tr><td><code>--out</code></td><td>Yes</td><td>Destination folder; must not already exist</td></tr><tr><td><code>--url</code></td><td>No</td><td>Initial JSON URL (HTTP/HTTPS)</td></tr><tr><td><code>--help</code></td><td>No</td><td>Print help</td></tr></tbody></table><p>Options can appear in any order. Both <code>--out ./studio</code> and <code>--out=./studio</code> are supported.</p></section>
+    <section><h2>URL and CORS</h2><p>The URL is used as the initial JSON source. The browser fetches it when the studio loads. The remote server must permit cross-origin browser requests through CORS.</p></section>
+    <section><h2>Local package test</h2><pre><code>npm test
+node bin/index.js --type single --out ./test-single
+node bin/index.js --type split-render --out ./test-split
+node bin/index.js --type new-tab --out ./test-new-tab</code></pre></section>
   </main>
-  <footer class="site-footer">KeshavSoft · <a style="color:var(--accent-cyan)" href="https://www.npmjs.com/package/monaco-json-studio-single">npm</a> · <a style="color:var(--accent-cyan)" href="https://github.com/keshavsoft/monaco-json-studio-single">GitHub</a> · <a style="color:var(--accent-cyan)" href="https://keshavsoft.github.io/monaco-json-studio-docs/single.html">Studio Docs</a></footer>
-</body>
-</html>
+</body></html>

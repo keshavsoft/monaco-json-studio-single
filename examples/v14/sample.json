@@ -1,0 +1,8 @@
+{
+  "tagName": "section",
+  "attributes": { "class": "container py-4" },
+  "children": [
+    { "tagName": "h1", "textContent": "V14 JSON Preview", "attributes": { "class": "h3" } },
+    { "tagName": "p", "textContent": "This JSON is the initial content for the Monaco editor." }
+  ]
+}
