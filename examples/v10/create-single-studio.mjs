@@ -1,4 +1,4 @@
-import { createSingleStudio } from '../../src/v10/index.js';
+import { createSingleStudio } from '../../src/index.js';
 
 const outputFolder = createSingleStudio(
     'https://keshavsoft.github.io/declarative-spec/json/v6/spec.json',
